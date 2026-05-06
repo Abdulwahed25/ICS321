@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard – TaskTrack</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="dashboard-page">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon-sm">✦</span>
+      <span>TaskTrack</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="showSection('tasks')">📋 All Tasks</a>
+      <a href="#" class="nav-item" onclick="showSection('assign')">➕ Assign Task</a>
+      <a href="#" class="nav-item" onclick="showSection('employees')">👥 Employees</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="role-badge admin-badge">Admin</span>
+      <a href="index.html" class="logout-link">Sign Out</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Header -->
+    <header class="top-bar">
+      <div>
+        <h2 id="section-title">All Tasks</h2>
+        <p class="top-bar-sub">Manage and monitor all project tasks</p>
+      </div>
+      <div class="top-bar-right">
+        <span class="avatar">A</span>
+        <span>Admin</span>
+      </div>
+    </header>
+
+    <!-- Stats Row -->
+    <div class="stats-row" id="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total">–</div>
+        <div class="stat-label">Total Tasks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-done">–</div>
+        <div class="stat-label">Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-progress">–</div>
+        <div class="stat-label">In Progress</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-pending">–</div>
+        <div class="stat-label">Pending</div>
+      </div>
+    </div>
+
+    <!-- SECTION: All Tasks -->
+    <section id="section-tasks" class="section active">
+      <div class="card">
+        <table class="data-table" id="tasks-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Project</th>
+              <th>Deadline</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Assigned To</th>
+            </tr>
+          </thead>
+          <tbody id="tasks-tbody">
+            <tr><td colspan="7" class="loading-cell">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: Assign Task -->
+    <section id="section-assign" class="section">
+      <div class="card form-card">
+        <h3>Assign a Task to an Employee</h3>
+        <div id="assign-success" class="success-msg hidden">Task assigned successfully!</div>
+        <div id="assign-error" class="error-msg hidden">Something went wrong. Try again.</div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Select Employee</label>
+            <select id="assign-emp">
+              <option value="">Loading employees...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Select Task</label>
+            <select id="assign-task">
+              <option value="">Loading tasks...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Assignment Date</label>
+            <input type="date" id="assign-date"/>
+          </div>
+          <div class="form-group full-span">
+            <label>Notes (optional)</label>
+            <textarea id="assign-notes" rows="3" placeholder="Any notes for this assignment..."></textarea>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="assignTask()">Assign Task →</button>
+      </div>
+
+      <!-- Assignment History -->
+      <div class="card" style="margin-top:24px;">
+        <h3 style="margin-bottom:16px;">Assignment History</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>ID</th><th>Employee</th><th>Task</th><th>Date</th><th>Notes</th></tr>
+          </thead>
+          <tbody id="assignments-tbody">
+            <tr><td colspan="5" class="loading-cell">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: Employees -->
+    <section id="section-employees" class="section">
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Job Title</th><th>Department</th></tr>
+          </thead>
+          <tbody id="employees-tbody">
+            <tr><td colspan="5" class="loading-cell">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Check login
+    if (sessionStorage.getItem('role') !== 'admin') window.location.href = 'index.html';
+    initAdmin();
+  </script>
+</body>
+</html>

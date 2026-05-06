@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Dashboard – TaskTrack</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="dashboard-page">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon-sm">✦</span>
+      <span>TaskTrack</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="showSection('my-tasks')">📋 My Tasks</a>
+      <a href="#" class="nav-item" onclick="showSection('my-profile')">👤 My Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="role-badge emp-badge">Employee</span>
+      <a href="index.html" class="logout-link">Sign Out</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header class="top-bar">
+      <div>
+        <h2 id="section-title">My Tasks</h2>
+        <p class="top-bar-sub">View and update your assigned tasks</p>
+      </div>
+      <div class="top-bar-right">
+        <span class="avatar emp-avatar" id="emp-initial">E</span>
+        <span id="emp-name-header">Employee</span>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="emp-stat-total">–</div>
+        <div class="stat-label">My Tasks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="emp-stat-done">–</div>
+        <div class="stat-label">Done</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="emp-stat-progress">–</div>
+        <div class="stat-label">In Progress</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="emp-stat-pending">–</div>
+        <div class="stat-label">Pending</div>
+      </div>
+    </div>
+
+    <!-- SECTION: My Tasks -->
+    <section id="section-my-tasks" class="section active">
+      <div id="update-success" class="success-msg hidden" style="margin-bottom:16px;">Status updated successfully!</div>
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Project</th>
+              <th>Deadline</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Update Status</th>
+            </tr>
+          </thead>
+          <tbody id="emp-tasks-tbody">
+            <tr><td colspan="6" class="loading-cell">Loading your tasks...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: My Profile -->
+    <section id="section-my-profile" class="section">
+      <div class="card form-card" id="profile-card">
+        <div class="profile-avatar" id="profile-initial">E</div>
+        <div class="profile-info">
+          <div class="profile-row"><span class="profile-label">Full Name</span><span id="profile-name">–</span></div>
+          <div class="profile-row"><span class="profile-label">Email</span><span id="profile-email">–</span></div>
+          <div class="profile-row"><span class="profile-label">Job Title</span><span id="profile-job">–</span></div>
+          <div class="profile-row"><span class="profile-label">Department</span><span id="profile-dept">–</span></div>
+          <div class="profile-row"><span class="profile-label">Employee ID</span><span id="profile-id">–</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    if (sessionStorage.getItem('role') !== 'employee') window.location.href = 'index.html';
+    initEmployee();
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Tracker – Login</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="login-page">
+
+  <div class="login-wrapper">
+    <div class="login-brand">
+      <div class="brand-icon">✦</div>
+      <h1>TaskTrack</h1>
+      <p>Employee Task & Deadline System</p>
+    </div>
+
+    <div class="login-card">
+      <h2>Sign In</h2>
+
+      <div class="role-tabs">
+        <button class="role-tab active" data-role="admin" onclick="selectRole('admin', this)">Admin</button>
+        <button class="role-tab" data-role="employee" onclick="selectRole('employee', this)">Employee</button>
+      </div>
+
+      <div id="error-msg" class="error-msg hidden">Invalid ID. Please try again.</div>
+
+      <div class="form-group">
+        <label id="id-label">Admin ID</label>
+        <input type="number" id="user-id" placeholder="Enter your ID" min="1"/>
+      </div>
+
+      <button class="btn-primary full-width" onclick="login()">Sign In →</button>
+
+      <p class="login-hint">
+        Demo: Admin ID = <strong>1</strong> &nbsp;|&nbsp; Employee ID = <strong>1 to 5</strong>
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
